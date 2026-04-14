@@ -43,7 +43,7 @@ SELECT MIN(rating) AS min_rating, MAX(rating) AS max_rating FROM products;
 --    Name the result column sports_stock.
 SELECT SUM(stock) AS sport_stock 
 FROM products
-WHERE category = 'sport';
+WHERE category = 'sports';
 
 -- ============================================================
 -- Part 2B: GROUP BY
@@ -61,7 +61,7 @@ GROUP BY category;
 SELECT category, ROUND(AVG(price), 2) AS avg_price
 FROM products
 GROUP BY category
-ORDER BY avg_price ASC;
+ORDER BY avg_price DESC;
 
 -- 10. Find the total stock per category.
 --     Name the total column total_stock.
@@ -136,5 +136,6 @@ SELECT brand, COUNT(*) AS product_count
 FROM products
 GROUP BY brand
 HAVING COUNT(*) > 1;
+
 
 

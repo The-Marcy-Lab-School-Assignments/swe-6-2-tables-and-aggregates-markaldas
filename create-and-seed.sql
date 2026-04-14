@@ -40,10 +40,11 @@ CREATE DATABASE bookstore_db;
 -- ============================================================
 -- Step 2: Create the table
 -- ============================================================
+DROP TABLE IF EXISTS books;
 
 CREATE TABLE books (
     book_id SERIAL PRIMARY KEY,
-    title TEXT NOT NULL,
+    title TEXT NOT NULL UNIQUE,
     author TEXT NOT NULL,
     genre TEXT NOT NULL,
     price NUMERIC(6,2) NOT NULL,
